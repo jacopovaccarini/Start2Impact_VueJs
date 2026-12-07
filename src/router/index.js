@@ -1,11 +1,9 @@
-import Vue from 'vue'
-import Router from 'vue-router'
-import Menu from '@/components/Menu'
-import TicTacToe from '@/components/TicTacToe'
+import { createRouter, createWebHashHistory } from 'vue-router'
+import Menu from '@/components/Menu.vue'
+import TicTacToe from '@/components/TicTacToe.vue'
 
-Vue.use(Router)
-
-export default new Router({
+export default createRouter({
+  history: createWebHashHistory(),
   routes: [
     {
       path: '/',

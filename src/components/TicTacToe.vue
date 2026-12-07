@@ -8,8 +8,8 @@
       {{ gameScoreX }} - {{ playerX }} VS {{ playerO }} - {{ gameScoreO }}
     </div>
 
-    <div class="game-board" v-for="(n, i) in 3">
-      <div v-for="(n, j) in 3">
+    <div class="game-board" v-for="(n, i) in 3" :key="i">
+      <div v-for="(m, j) in 3" :key="j">
         <cell @click="performMove(i, j)" :value="board.cells[i][j]"></cell>
       </div>
     </div>
@@ -23,7 +23,7 @@
         RIAVVIA
       </div>
 
-      <router-link to="/">
+      <router-link to="/" class="home-link">
         <div class="home-button">
           <a>HOME</a>
         </div>
@@ -34,8 +34,10 @@
 
 <script>
 import Board from '../Board'
+import Cell from './Cell.vue'
 
 export default {
+  components: { Cell },
 
   created () {
     // Recupero dati dallo storage
@@ -102,8 +104,6 @@ export default {
             return
           }
 
-          this.$forceUpdate()
-
           if (this.board.isGameOver()) {
             this.gameOver = true
             this.gameOverText = this.board.playerHas3InARow('x') ? 'Hai vinto!' : 'Pari'
@@ -119,8 +119,6 @@ export default {
           this.gamePlayer = 1
 
           this.gameRound = `Tocca a ${this.playerO}`
-
-          this.$forceUpdate()
 
           setTimeout(() => this.performMove(), 1000)
         } else if (this.gamePlayer === 1) { // Giocatore O (Computer)
@@ -146,8 +144,6 @@ export default {
           this.gamePlayer = 0
 
           this.gameRound = `Tocca a ${this.playerX}`
-
-          this.$forceUpdate()
         }
       } else if (this.gameType === 'Giocatori') { // Modalità con due giocatori
         if (this.gamePlayer === 0) { // Giocatore X
@@ -159,8 +155,6 @@ export default {
             // Invalid move.
             return
           }
-
-          this.$forceUpdate()
 
           if (this.board.isGameOver()) {
             this.gameOver = true
@@ -175,8 +169,6 @@ export default {
           this.gamePlayer = 1
 
           this.gameRound = `Tocca a ${this.playerO}`
-
-          this.$forceUpdate()
         } else if (this.gamePlayer === 1) { // Giocatore O
           if (this.gameOver) {
             return
@@ -186,8 +178,6 @@ export default {
             // Invalid move.
             return
           }
-
-          this.$forceUpdate()
 
           if (this.board.isGameOver()) {
             this.gameOver = true
@@ -201,8 +191,6 @@ export default {
           this.gamePlayer = 0
 
           this.gameRound = `Tocca a ${this.playerX}`
-
-          this.$forceUpdate()
         }
       }
 
@@ -308,7 +296,6 @@ export default {
           }
         }
       })
-      this.$forceUpdate()
     },
 
     // Messaggio scelta difficoltà partita
@@ -431,7 +418,7 @@ export default {
     font-size: 30px;
   }
 
-  .router-link-active {
+  .home-link {
     justify-content: center;
     margin: auto;
     padding: 1rem;
@@ -448,13 +435,13 @@ export default {
 
   .reset-button:not([disabled]):hover,
   .reset-button:not([disabled]):focus,
-  .router-link-active:not([disabled]):hover,
-  .router-link-active:not([disabled]):focus {
+  .home-link:not([disabled]):hover,
+  .home-link:not([disabled]):focus {
     box-shadow: inset 0 2px 25px #0006;
   }
 
   .reset-button:not([disabled]):active,
-  .router-link-active:not([disabled]):active {
+  .home-link:not([disabled]):active {
     box-shadow: inset 0 2px 50px #0008;
   }
 
@@ -477,7 +464,7 @@ export default {
       width: 70%;
     }
 
-    .reset-button, .router-link-active {
+    .reset-button, .home-link {
       width: 40%;
       font-size: 20px;
     }
@@ -502,7 +489,7 @@ export default {
       width: 70%;
     }
 
-    .reset-button, .router-link-active {
+    .reset-button, .home-link {
       width: 35%;
       font-size: 20px;
     }
@@ -527,7 +514,7 @@ export default {
       width: 65%;
     }
 
-    .reset-button, .router-link-active {
+    .reset-button, .home-link {
       width: 40%;
       font-size: 17px;
     }
@@ -552,7 +539,7 @@ export default {
       width: 60%;
     }
 
-    .reset-button, .router-link-active {
+    .reset-button, .home-link {
       width: 40%;
       font-size: 15px;
     }
