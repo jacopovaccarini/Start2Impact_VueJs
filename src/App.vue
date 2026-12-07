@@ -5,10 +5,8 @@
 </template>
 
 <script>
-import Menu from './components/Menu'
 export default {
-  name: 'app',
-  component: {Menu}
+  name: 'app'
 }
 </script>
 

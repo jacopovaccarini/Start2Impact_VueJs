@@ -1,29 +1,18 @@
-import Vue from 'vue'
-import VueSweetalert2 from 'vue-sweetalert2'
+import { createApp } from 'vue'
+import Swal from 'sweetalert2'
 import 'sweetalert2/dist/sweetalert2.min.css'
-import VueSessionStorage from 'vue-sessionstorage'
-import App from './App'
+import App from './App.vue'
 import router from './router'
-import Menu from './components/Menu'
-import TicTacToe from './components/TicTacToe'
-import Cell from './components/Cell'
+import session from './session'
 
-Vue.config.productionTip = false
+const app = createApp(App)
 
-Vue.use(VueSweetalert2) // Per i messaggi a schermo
-Vue.use(VueSessionStorage) // Per lo storage dei dati durante la partita
+app.use(router)
 
-Vue.component('menu', Menu)
-Vue.component('tic-tac-toe', TicTacToe)
-Vue.component('cell', Cell)
+app.config.globalProperties.$swal = Swal.fire.bind(Swal) // Per i messaggi a schermo
+app.config.globalProperties.$session = session // Per lo storage dei dati durante la partita
 
-new Vue({
-  el: '#app',
-  router,
-  components: { App },
-  template: '<App/>',
-  render: h => h(App)
-})
+app.mount('#app')
 
 // per nascondere la barra di scorrimento laterale
 document.body.style.overflow = 'hidden'
